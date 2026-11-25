@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feed – SCI Community</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="home.php">SCI <span>Community</span></a>
+  <a class="avatar" href="profile.html" aria-label="My profile">KR</a>
+</header>
+<div class="sc-preview">Design preview: nothing on this page is saved yet.</div>
+
+<main>
+  <div class="feed-wrap">
+    <section aria-label="Community feed">
+      <h1>Community feed</h1>
+      <p class="sub">Posts from people and circles you follow.</p>
+
+      <form class="composer" onsubmit="return false">
+        <label for="newpost" class="sub">Share something with SCI students</label>
+        <textarea id="newpost" placeholder="Anyone up for lunch near George Street on Friday?"></textarea>
+        <div class="row">
+          <select aria-label="Post to">
+            <option>Everyone</option><option>Web Developers</option><option>Weekend Cricket</option>
+          </select>
+          <button class="btn solid" type="submit">Post</button>
+        </div>
+      </form>
+
+      <article class="post">
+        <div class="who">
+          <div class="pic p1" aria-hidden="true">DT</div>
+          <div><b>Daniel T.</b><small>Web Developers · 2 h</small></div>
+          <button class="btn" type="button" aria-pressed="false" data-follow>Follow</button>
+        </div>
+        <p>Study group for ICT907 this Thursday at 5 pm, Room 2.04. Bring your Trello board and we can compare sprint plans. <span class="tag">#study</span></p>
+        <div class="reacts">
+          <button class="react" type="button" aria-pressed="false" data-react>👍 <span>12</span></button>
+          <button class="react" type="button" aria-pressed="false" data-react>🎉 <span>4</span></button>
+          <button class="react" type="button" aria-pressed="false" data-react>❤️ <span>3</span></button>
+          <button class="react" type="button" data-toggle-comments>💬 3 comments</button>
+        </div>
+        <div class="comments">
+          <div class="comment"><b>Mei L.</b>I'll be there, can we also go over the proposal outline?</div>
+          <div class="comment"><b>Arjun P.</b>Count me in 👍</div>
+          <div class="comment"><b>Sara K.</b>Is it on the Fitzwilliam Street campus?</div>
+          <form class="add-comment" onsubmit="return false">
+            <input aria-label="Write a comment" placeholder="Write a comment…">
+            <button class="btn solid" type="submit">Send</button>
+          </form>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="who">
+          <div class="pic p2" aria-hidden="true">WC</div>
+          <div><b>Weekend Cricket</b><small>Circle · 5 h</small></div>
+          <button class="btn" type="button" aria-pressed="true" data-follow>Following</button>
+        </div>
+        <p>Match this Saturday at 10 am. We still need two more players, beginners are welcome! <span class="tag">#sport</span></p>
+        <div class="media p2" aria-hidden="true">🏏</div>
+        <div class="reacts">
+          <button class="react" type="button" aria-pressed="true" data-react>👍 <span>21</span></button>
+          <button class="react" type="button" aria-pressed="false" data-react>🎉 <span>9</span></button>
+          <button class="react" type="button" data-toggle-comments>💬 1 comment</button>
+        </div>
+        <div class="comments">
+          <div class="comment"><b>Priya S.</b>I've never played but I'd love to try.</div>
+          <form class="add-comment" onsubmit="return false">
+            <input aria-label="Write a comment" placeholder="Write a comment…">
+            <button class="btn solid" type="submit">Send</button>
+          </form>
+        </div>
+      </article>
+
+      <article class="post">
+        <div class="who">
+          <div class="pic p3" aria-hidden="true">SC</div>
+          <div><b>Student Support · Staff</b><small>Campus notice · yesterday</small></div>
+        </div>
+        <p>Need help with special consideration or an extension? Visit Student Support on Level 2, Fitzwilliam Street, Monday to Friday, 9 am to 5 pm. <span class="tag">#help</span></p>
+        <div class="reacts">
+          <button class="react" type="button" aria-pressed="false" data-react>👍 <span>30</span></button>
+          <button class="react" type="button" aria-pressed="false" data-react>🙏 <span>8</span></button>
+        </div>
+      </article>
+    </section>
+
+    <aside class="side-box" aria-label="Suggestions">
+      <h2>Circles to join</h2>
+      <a class="card" href="circles.html"><div class="thumb t-culture" aria-hidden="true">🍜</div>
+        <div class="info"><b>Food from Home</b><small>31 members</small></div><span class="btn">Join</span></a>
+      <a class="card" href="circles.html"><div class="thumb t-tech" aria-hidden="true">🤖</div>
+        <div class="info"><b>AI and Data Club</b><small>26 members</small></div><span class="btn">Join</span></a>
+      <h2>Coming up</h2>
+      <a class="card" href="events.php"><div class="thumb t-study" aria-hidden="true">📚</div>
+        <div class="info"><b>ICT907 study session</b><small>Thu · 5:00 pm</small></div></a>
+    </aside>
+  </div>
+</main>
+
+<nav class="nav" aria-label="Main">
+  <a href="home.php"><span class="i">🏠</span>Home</a>
+  <a class="on" href="feed.html"><span class="i">💬</span>Feed</a>
+  <a href="events.php"><span class="i">📅</span>Events</a>
+  <a href="circles.html"><span class="i">👥</span>Circles</a>
+  <a href="profile.html"><span class="i">👤</span>Profile</a>
+</nav>
+<script src="js/feed.js"></script>
+</body>
+</html>

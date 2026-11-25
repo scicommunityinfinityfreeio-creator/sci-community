@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Events – SCI Community</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="feed.html">SCI <span>Community</span></a>
+  <a class="avatar" href="profile.html" aria-label="My profile">KR</a>
+</header>
+
+<main>
+  <h1>Events</h1>
+  <p class="sub">What's on at Fitzwilliam Street and George Street.</p>
+
+  <label class="search"><span aria-hidden="true">🔍</span>
+    <input type="search" placeholder="Search events" aria-label="Search events">
+  </label>
+  <div class="chips" aria-label="Categories">
+    <button class="chip on" type="button">All</button>
+    <button class="chip" type="button">Study</button>
+    <button class="chip" type="button">Sport</button>
+    <button class="chip" type="button">Culture</button>
+    <button class="chip" type="button">Tech</button>
+    <button class="chip" type="button">Help</button>
+  </div>
+
+  <h2>This week</h2>
+  <div class="grid">
+    <article class="event-row">
+      <div class="date-box"><small>Thu</small><b>26</b><small>Nov</small></div>
+      <div class="info"><h3>ICT907 study session</h3><small>5:00 pm · Room 2.04 · Fitzwilliam Street</small><small>14 interested · 9 going</small></div>
+      <div class="choice">
+        <button class="btn" type="button" aria-pressed="false" data-choice>★ Interested</button>
+        <button class="btn" type="button" aria-pressed="true" data-choice>✓ Going</button>
+      </div>
+    </article>
+    <article class="event-row">
+      <div class="date-box"><small>Fri</small><b>27</b><small>Nov</small></div>
+      <div class="info"><h3>New students' welcome lunch</h3><small>12:30 pm · Common room · George Street</small><small>38 interested · 22 going</small></div>
+      <div class="choice">
+        <button class="btn" type="button" aria-pressed="false" data-choice>★ Interested</button>
+        <button class="btn" type="button" aria-pressed="false" data-choice>✓ Going</button>
+      </div>
+    </article>
+    <article class="event-row">
+      <div class="date-box"><small>Sat</small><b>28</b><small>Nov</small></div>
+      <div class="info"><h3>Weekend cricket match</h3><small>10:00 am · Parramatta Park</small><small>11 interested · 16 going</small></div>
+      <div class="choice">
+        <button class="btn" type="button" aria-pressed="true" data-choice>★ Interested</button>
+        <button class="btn" type="button" aria-pressed="false" data-choice>✓ Going</button>
+      </div>
+    </article>
+    <article class="event-row">
+      <div class="date-box"><small>Tue</small><b>1</b><small>Dec</small></div>
+      <div class="info"><h3>Resume and LinkedIn drop-in</h3><small>2:00 pm · Level 2 · Fitzwilliam Street</small><small>19 interested · 7 going</small></div>
+      <div class="choice">
+        <button class="btn" type="button" aria-pressed="false" data-choice>★ Interested</button>
+        <button class="btn" type="button" aria-pressed="false" data-choice>✓ Going</button>
+      </div>
+    </article>
+  </div>
+</main>
+
+<nav class="nav" aria-label="Main">
+  <a href="feed.html"><span class="i">🏠</span>Feed</a>
+  <a href="circles.html"><span class="i">👥</span>Circles</a>
+  <a class="on" href="events-design.html"><span class="i">📅</span>Events</a>
+  <a href="#"><span class="i">🔔</span>Alerts</a>
+  <a href="profile.html"><span class="i">👤</span>Profile</a>
+</nav>
+<script src="js/feed.js"></script>
+</body>
+</html>

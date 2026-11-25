@@ -1,0 +1,141 @@
+/* SCI Community – page designs v1 (Komal Rani, Week 4)
+   Mobile-first; colours meet WCAG AA contrast on white. */
+:root {
+  --primary: #5b3fd1;
+  --primary-dark: #3b2f8f;
+  --accent: #ff6b5b;
+  --ink: #1b2433;
+  --muted: #5b6678;
+  --line: #e3e8ef;
+  --bg: #f5f6fb;
+  --alert-bg: #fff4e5;
+  --alert-ink: #8a4b00;
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; padding-bottom: 76px; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* Header */
+.topbar { background: var(--primary-dark); color: #fff; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+.topbar .logo { font-weight: 800; font-size: 1.1rem; }
+.topbar .logo span { color: #ffd2cc; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+
+main { padding: 16px; max-width: 960px; margin: 0 auto; }
+h1 { font-size: 1.35rem; margin-bottom: 4px; }
+h2 { font-size: 1.05rem; margin: 22px 0 10px; }
+.sub { color: var(--muted); font-size: .92rem; }
+
+/* Search */
+.search { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; margin: 14px 0; color: var(--muted); }
+.search input { border: 0; outline: 0; flex: 1; font-size: 1rem; background: transparent; }
+
+/* Campus alert banner */
+.alert { background: var(--alert-bg); color: var(--alert-ink); border-left: 5px solid #f59e0b; border-radius: var(--radius); padding: 12px 14px; font-size: .93rem; }
+.alert b { display: block; }
+
+/* Cards */
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.thumb { width: 60px; height: 60px; border-radius: 12px; flex: 0 0 60px; display: grid; place-items: center; font-size: 1.6rem; }
+.t-study { background: #ece9fb; } .t-sport { background: #e7f6ef; } .t-culture { background: #fdf1e1; } .t-tech { background: #e7effd; }
+.card .info { flex: 1; min-width: 0; }
+.card .info b { display: block; }
+.card .info small { color: var(--muted); }
+
+/* Buttons */
+.btn { border: 2px solid var(--primary); color: var(--primary); background: #fff; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: .85rem; cursor: pointer; white-space: nowrap; }
+.btn.solid { background: var(--primary); color: #fff; }
+.btn.big { display: block; width: 100%; padding: 14px; font-size: 1rem; text-align: center; }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Category chips */
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; font-size: .88rem; white-space: nowrap; }
+.chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* Event detail */
+.hero { height: 180px; border-radius: var(--radius); background: linear-gradient(135deg, var(--primary), var(--accent)); display: grid; place-items: center; color: #fff; font-size: 3rem; margin-bottom: 14px; }
+.meta { list-style: none; margin: 12px 0; }
+.meta li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .95rem; }
+.going { color: var(--muted); font-size: .9rem; margin: 10px 0 16px; }
+
+/* Bottom navigation (phone) */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--line); display: flex; justify-content: space-around; padding: 8px 0 10px; }
+.nav a { display: flex; flex-direction: column; align-items: center; font-size: .75rem; color: var(--muted); gap: 2px; }
+.nav a .i { font-size: 1.25rem; }
+.nav a.on { color: var(--primary); font-weight: 700; }
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+  body { padding-bottom: 0; }
+  .nav { position: static; justify-content: center; gap: 32px; border-top: 0; border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid .card { margin-bottom: 0; }
+  .hero { height: 260px; }
+}
+
+/* ===== Week 5: social feed, events list and profile (Komal Rani) =====
+   Dr Howard asked for a social community that works mostly on phones:
+   posts with comments and reactions, and events with Interested / Going. */
+
+/* Composer */
+.composer { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin: 14px 0; }
+.composer textarea { width: 100%; border: 0; resize: none; font: inherit; min-height: 54px; outline: 0; }
+.composer .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding-top: 10px; }
+.composer select { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font: inherit; font-size: .85rem; background: #fff; }
+
+/* Post card */
+.post { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.post .who { display: flex; align-items: center; gap: 10px; }
+.post .who .pic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff; flex: 0 0 40px; }
+.post .who b { display: block; font-size: .95rem; }
+.post .who small { color: var(--muted); }
+.post .who .btn { margin-left: auto; }
+.post p { margin: 10px 0; }
+.post .tag { display: inline-block; background: #ece9fb; color: var(--primary-dark); border-radius: 999px; padding: 2px 10px; font-size: .78rem; font-weight: 700; }
+.post .media { border-radius: 12px; height: 150px; display: grid; place-items: center; font-size: 2.6rem; margin: 8px 0; }
+.p1 { background: #5b3fd1; } .p2 { background: #0f8b6f; } .p3 { background: #d9480f; } .p4 { background: #2563eb; }
+
+/* Reactions bar */
+.reacts { display: flex; gap: 6px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 10px; }
+.react { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; font-size: .88rem; cursor: pointer; min-height: 36px; }
+.react[aria-pressed="true"] { background: #ece9fb; border-color: var(--primary); color: var(--primary-dark); font-weight: 700; }
+
+/* Comments */
+.comments { margin-top: 10px; display: none; }
+.comments.open { display: block; }
+.comment { background: var(--bg); border-radius: 12px; padding: 8px 12px; margin-bottom: 6px; font-size: .9rem; }
+.comment b { margin-right: 6px; }
+.add-comment { display: flex; gap: 8px; margin-top: 6px; }
+.add-comment input { flex: 1; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font: inherit; }
+
+/* Events list with Interested / Going */
+.event-row { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; margin-bottom: 10px; display: grid; grid-template-columns: 64px 1fr; gap: 12px; }
+.date-box { background: #ece9fb; border-radius: 12px; text-align: center; padding: 8px 0; color: var(--primary-dark); }
+.date-box b { display: block; font-size: 1.4rem; line-height: 1; }
+.date-box small { font-size: .75rem; text-transform: uppercase; font-weight: 700; }
+.event-row h3 { font-size: 1rem; margin-bottom: 2px; }
+.event-row .info small { color: var(--muted); display: block; }
+.choice { display: flex; gap: 8px; margin-top: 10px; grid-column: 1 / -1; }
+.choice .btn { flex: 1; }
+.choice .btn[aria-pressed="true"] { background: var(--primary); color: #fff; }
+
+/* Profile */
+.profile-head { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: var(--radius); padding: 20px; text-align: center; }
+.profile-head .pic { width: 76px; height: 76px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; margin: 0 auto 8px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; text-align: center; }
+.stats div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 0; }
+.stats b { display: block; font-size: 1.2rem; }
+.stats small { color: var(--muted); }
+.interests { display: flex; flex-wrap: wrap; gap: 8px; }
+
+@media (min-width: 768px) {
+  .feed-wrap { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start; }
+  .side-box { position: sticky; top: 12px; }
+  .choice .btn { flex: 0 0 auto; }
+}
+@media (max-width: 767px) {
+  .side-box { display: none; }   /* phones: keep the feed clean, suggestions move to Circles */
+}

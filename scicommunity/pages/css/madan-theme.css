@@ -1,0 +1,102 @@
+/* Bootstrap theme for SCI Community – Madan Giri, Week 4
+   Colours taken from Komal's page designs so all pages look like one app. */
+
+:root {
+  --sc-purple: #5b3fd1;
+  --sc-indigo: #3b2f8f;
+  --sc-coral: #ff6b5b;
+  --sc-soft: #f5f6fb;
+}
+
+body { background: var(--sc-soft); }
+
+.sc-nav { background: var(--sc-indigo); }
+.sc-accent { color: #ffd2cc; }
+
+.sc-hero {
+  background: linear-gradient(135deg, var(--sc-indigo), var(--sc-purple));
+  color: #fff;
+  padding: 2.5rem 0 2.75rem;
+}
+
+.sc-alert { background: #fff4e5; color: #8a4b00; border-left: 5px solid #f59e0b; }
+
+.sc-card { border: 1px solid #e3e8ef; border-radius: 14px; }
+.sc-card:hover { border-color: var(--sc-purple); }
+.sc-icon { font-size: 1.6rem; margin-bottom: .35rem; }
+
+.sc-list .list-group-item { border-color: #e3e8ef; }
+.sc-badge { background: var(--sc-purple); }
+
+/* Buttons keep Bootstrap's look but use our purple */
+.btn-sc { background: var(--sc-purple); border-color: var(--sc-purple); color: #fff; }
+.btn-sc:hover, .btn-sc:focus { background: var(--sc-indigo); border-color: var(--sc-indigo); color: #fff; }
+
+/* Visible focus ring for keyboard users */
+a:focus-visible, .btn:focus-visible, .form-control:focus {
+  outline: 3px solid var(--sc-coral);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Sign-in and register card */
+.sc-auth { max-width: 440px; }
+.sc-auth .card { border-radius: 16px; border: 0; box-shadow: 0 6px 24px rgba(59, 47, 143, .12); }
+.sc-auth .form-label { font-weight: 600; }
+
+.sc-footer { color: #5b6678; }
+
+/* ---------- Week 5: phone-first layout (Madan) ----------
+   Dr Howard: most of our users are on phones, so every page must fit a phone screen.
+   Base styles are for phones; media queries add columns on bigger screens. */
+
+html { -webkit-text-size-adjust: 100%; }
+img, video { max-width: 100%; height: auto; }
+
+/* Comfortable tap targets on touch screens (about 44px) */
+.btn, .nav-link, .form-control, .form-select { min-height: 44px; }
+.btn-sm { min-height: 38px; }
+
+/* Filter bar stays at the top while scrolling on phones */
+.sc-filter {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--sc-soft); padding: .5rem 0;
+}
+
+/* Category chips scroll sideways on small screens instead of wrapping */
+.sc-chips { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .25rem; }
+.sc-chips .btn { white-space: nowrap; border-radius: 999px; }
+
+/* Events: one column on phones */
+.sc-events { display: grid; grid-template-columns: 1fr; gap: .75rem; }
+.sc-rsvp { display: flex; gap: .5rem; }
+.sc-rsvp .btn { flex: 1; }
+
+/* Tablets: two columns */
+@media (min-width: 768px) {
+  .sc-filter { position: static; }
+  .sc-events { grid-template-columns: repeat(2, 1fr); }
+  .sc-rsvp .btn { flex: 0 0 auto; }
+}
+
+/* Laptops and desktops: three columns, wider hero text */
+@media (min-width: 1200px) {
+  .sc-events { grid-template-columns: repeat(3, 1fr); }
+  .sc-hero h1 { font-size: 2.6rem; }
+}
+
+/* Phones held sideways: shorter hero so content is visible */
+@media (max-height: 480px) and (orientation: landscape) {
+  .sc-hero { padding: 1.25rem 0; }
+}
+
+/* ---------- Week 5 clean-up: calmer pages ---------- */
+.sc-page, .sc-welcome { max-width: 720px; }
+.sc-welcome h1 { font-size: 1.8rem; }
+.sc-points li { display: flex; gap: 12px; align-items: center; background: #fff; border: 1px solid #e3e8ef;
+                border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+.sc-points li > span { font-size: 1.5rem; }
+.sc-points b { display: block; }
+.sc-points small { color: #5b6678; }
+.sc-alert-line { background: #fff4e5; color: #8a4b00; border-left: 4px solid #f59e0b; border-radius: 10px;
+                 padding: 10px 12px; font-size: .92rem; }

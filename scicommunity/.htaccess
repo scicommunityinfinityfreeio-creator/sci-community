@@ -1,0 +1,7 @@
+# Block files that should never be opened in a browser (same on XAMPP and online)
+<FilesMatch "\.(md|sql)$">
+    Require all denied
+</FilesMatch>
+<Files "config.php">
+    Require all denied
+</Files>

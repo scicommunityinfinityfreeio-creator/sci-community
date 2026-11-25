@@ -1,0 +1,16 @@
+{
+  "name": "SCI Community",
+  "short_name": "SCI Community",
+  "description": "Student engagement platform for Southern Cross Institute: circles, events and campus alerts.",
+  "start_url": "pages/home.php",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f6fb",
+  "theme_color": "#3b2f8f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

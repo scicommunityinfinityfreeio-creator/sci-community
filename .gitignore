@@ -1,0 +1,6 @@
+# Each laptop's own settings (database password, port)
+scicommunity/config.php
+# Files we share with members by chat or USB, not code
+share/
+*.zip
+*.mp4
