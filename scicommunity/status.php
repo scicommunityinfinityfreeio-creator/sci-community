@@ -56,11 +56,11 @@ try {
   <h2 class="h6 mt-4">Parts added to the project</h2>
   <div class="list-group mb-4">
     <a class="list-group-item list-group-item-action" href="pages/welcome.php">Welcome and homepage <span class="text-muted small">(pages – Madan)</span></a>
-    <a class="list-group-item list-group-item-action" href="pages/events.php">Events: search, Interested / Going <span class="text-muted small">(pages – Madan, needs Prakash's tables)</span></a>
+    <a class="list-group-item list-group-item-action" href="pages/events.php">Events: search, Interested / Going <span class="text-muted small">(pages – Madan, tables – Prakash)</span></a>
     <a class="list-group-item list-group-item-action" href="auth/register.php">Create an account <span class="text-muted small">(auth – Amit, layout – Madan)</span></a>
     <a class="list-group-item list-group-item-action" href="auth/login.php">Sign in <span class="text-muted small">(auth – Amit, layout – Madan)</span></a>
     <a class="list-group-item list-group-item-action" href="auth/mfa-setup.php">Two-step sign-in setup <span class="text-muted small">(auth – Amit, signed-in users)</span></a>
-    <a class="list-group-item list-group-item-action" href="pages/feed.php">Feed: post, comment, react, report, block <span class="text-muted small">(pages – Madan, Week 6, needs Prakash's tables)</span></a>
+    <a class="list-group-item list-group-item-action" href="pages/feed.php">Feed: post, comment, react, report, block <span class="text-muted small">(pages – Madan, Week 6, tables – Prakash)</span></a>
     <a class="list-group-item list-group-item-action" href="admin/moderation.php">Moderation queue <span class="text-muted small">(admin – Amit, Week 6, moderators)</span></a>
     <a class="list-group-item list-group-item-action" href="admin/roles.php">User roles <span class="text-muted small">(admin – Amit, Week 6, super admin)</span></a>
     <a class="list-group-item list-group-item-action" href="admin/audit-log.php">Audit log <span class="text-muted small">(admin – Amit, super admin only)</span></a>
@@ -72,7 +72,7 @@ try {
     <a class="list-group-item list-group-item-action" href="pages/profile.html">Profile design <span class="text-muted small">(pages – Komal)</span></a>
     <a class="list-group-item list-group-item-action" href="pages/circles.html">Circles design <span class="text-muted small">(pages – Komal)</span></a>
   </div>
-  <p class="small text-muted mb-0">Next: Prakash's tables for posts, comments, reactions, follows, circles, events and alerts (sql/03_...) · Product: SCI Community</p>
+  <p class="small text-muted mb-0">Database: 19 tables and 5 BI views (Prakash, sql/03 and sql/05) · Product: SCI Community</p>
 </main>
 </body>
 </html>

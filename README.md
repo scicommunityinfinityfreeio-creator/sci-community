@@ -1,7 +1,7 @@
 # SCI Community – main app (end of Week 6)
 
 **Project:** Design and Evaluation of SCI Community: A Student Engagement Platform for Southern Cross Institute
-The app runs locally with XAMPP (localhost, with HTTPS available). Code is kept in this private GitHub repository.
+The app runs locally with XAMPP and online at **https://sciconnect.free.nf** (InfinityFree, same code). Code is kept in this private GitHub repository.
 
 | File / folder | What it is |
 |---|---|
@@ -32,7 +32,7 @@ The app runs locally with XAMPP (localhost, with HTTPS available). Code is kept 
 - **Designs and research** (Komal): `pages/report-flow.html`, `pages/privacy-settings.html`, `pages/moderator-desktop.html`.
 - **DevOps and AI** (Harjinder): HTTPS switch (`includes/https.php`, `FORCE_HTTPS` in config.php, shown on the status page); "Recommended for you" scoring (`includes/recommend.php`); `docs/system-architecture.png` with every feature; `docs/risk-register.md`; `docs/ai-recommender-plan.md`.
 
-**Still to come:** Prakash's tables for posts, comments, reactions, follows, circles, events, RSVPs and alerts (`sql/03_community_tables.sql`). Until they exist the Events and Feed pages show a message instead of content.
+- **Database and BI** (Prakash): `sql/03_community_tables.sql` (circles, posts, comments, reactions, follows, events, RSVPs, alerts, interests, with sample data), `sql/05_bi_views.sql` (evaluation metrics), `docs/er-diagram.png`, `docs/bi-metrics.md`. The feed and events now show real data.
 
 ## SQL scripts (run in number order)
 
@@ -41,8 +41,9 @@ The app runs locally with XAMPP (localhost, with HTTPS available). Code is kept 
 | `sql/00_create_database.sql` | the `scicommunity` database |
 | `sql/01_security_tables.sql` | roles, users, audit_log (Amit, Week 4) |
 | `sql/02_mfa_tables.sql` | two-step sign-in columns and recovery codes (Amit, Week 5) |
-| `sql/03_community_tables.sql` | posts, comments, reactions, follows, circles, events, RSVPs, alerts (Prakash, coming) |
+| `sql/03_community_tables.sql` | interests, circles, posts, comments, reactions, follows, events, RSVPs, alerts + sample data (Prakash, Week 6) |
 | `sql/04_security_week6.sql` | moderator, IT and super admin roles, privacy columns, login_attempts, reports, user_blocks (Amit, Week 6) |
+| `sql/05_bi_views.sql` | BI views for the evaluation (Prakash, Week 6) |
 
 ## Run it on XAMPP
 
@@ -53,3 +54,14 @@ The app runs locally with XAMPP (localhost, with HTTPS available). Code is kept 
 5. Optional HTTPS: set `const FORCE_HTTPS = true;` in `config.php` and open `https://localhost/scicommunity/` (the browser warns once because XAMPP's certificate is self-signed).
 
 `.htaccess` files stop anyone opening `config.php`, the SQL scripts, the notes or `auth/includes` in a browser.
+
+## Online copy (InfinityFree)
+
+Live at **https://sciconnect.free.nf** (account `if0_43592448`, database `if0_43592448_scicommunity` on `sql303.infinityfree.com`).
+
+| File | What it does |
+|---|---|
+| `hosting/upload-to-infinityfree.bat` / `.ps1` | Double-click: asks for the hosting password once, writes `config.php` for the host, uploads the whole `scicommunity` folder to `htdocs` over FTP, then opens the setup page. Run it again after any change. |
+| `hosting/install.php` | One-time database setup on the host (runs `sql/01` to `sql/05`, then locks itself with `install.lock`). The free plan does not allow database views, so `05_bi_views` is skipped there; the BI queries are in `docs/bi-metrics.md`. |
+
+The first person to register on the live site becomes the super admin.
