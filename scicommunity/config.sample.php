@@ -9,3 +9,7 @@ const DB_USER = 'root';
 const DB_PASS = '';
 
 const APP_NAME = 'SCI Community';
+
+// Week 6 (Harjinder): true sends every page to https://localhost/... (XAMPP's own certificate).
+// The browser shows a warning the first time because the certificate is self-signed: choose Advanced, then Continue.
+const FORCE_HTTPS = false;
