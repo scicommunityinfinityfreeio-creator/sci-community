@@ -1,11 +1,12 @@
 <?php
 /**
- * Audit log viewer – admin only (Amit, Week 5).
+ * Audit log viewer (Amit, Week 5). Week 6: super admin only (Dr Howard), and two-step sign-in must be on.
  * Shows who did what and when, with filters. Read-only: nothing on this page changes the log.
  */
 require_once __DIR__ . '/../auth/includes/auth.php';
 start_secure_session();
-require_role(ROLE_ADMIN);
+require_permission('audit.view');
+require_admin_mfa();
 
 $pdo    = get_db();
 $action = trim($_GET['action'] ?? '');

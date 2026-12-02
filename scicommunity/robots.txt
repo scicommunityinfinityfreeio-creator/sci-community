@@ -1,0 +1,3 @@
+# SCI Community is for SCI students and staff only: no search engine may index it (Amit, Week 6)
+User-agent: *
+Disallow: /

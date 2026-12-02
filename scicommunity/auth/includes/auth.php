@@ -20,6 +20,8 @@ const MAX_FAILED_LOGINS = 5;
 const LOCKOUT_MINUTES   = 15;
 const MFA_PENDING_LIMIT = 300;   // seconds allowed between password step and code step
 const MFA_MAX_TRIES     = 5;
+const IP_MAX_FAILS      = 10;   // Week 6: failed sign-ins allowed from one IP address ...
+const IP_WINDOW_MINUTES = 15;   // ... within this many minutes
 
 /** URL of a page relative to the project root, e.g. app_url('auth/login.php'), from any folder. */
 function app_url(string $path): string
@@ -59,6 +61,9 @@ function register_user(PDO $pdo, string $name, string $email, string $password):
         return 'An account with this email already exists.';
     }
 
+    // Week 6: on a brand-new install the first account becomes the super admin; everyone after is a student.
+    $first = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0;
+
     $insert = $pdo->prepare(
         'INSERT INTO users (full_name, email, password_hash, role_id) VALUES (:name, :email, :hash, :role)'
     );
@@ -66,9 +71,9 @@ function register_user(PDO $pdo, string $name, string $email, string $password):
         ':name'  => $name,
         ':email' => $email,
         ':hash'  => password_hash($password, PASSWORD_DEFAULT),
-        ':role'  => ROLE_STUDENT,
+        ':role'  => $first ? ROLE_SUPER_ADMIN : ROLE_STUDENT,
     ]);
-    log_action($pdo, (int) $pdo->lastInsertId(), 'REGISTER');
+    log_action($pdo, (int) $pdo->lastInsertId(), 'REGISTER', $first ? 'first account: super admin' : null);
     return null;
 }
 
@@ -82,6 +87,12 @@ function login_user(PDO $pdo, string $email, string $password): ?string
     $generic = 'Email or password is incorrect.';   // same message either way, so emails cannot be guessed
     $email   = strtolower(trim($email));
 
+    // Week 6: slow down guessing from one network address, before the account is even looked up
+    if (ip_is_throttled($pdo)) {
+        log_action($pdo, null, 'LOGIN_THROTTLED', 'too many failed sign-ins from this IP');
+        return 'Too many attempts. Please wait ' . IP_WINDOW_MINUTES . ' minutes and try again.';
+    }
+
     $stmt = $pdo->prepare(
         'SELECT user_id, full_name, password_hash, role_id, failed_logins, locked_until, mfa_enabled
          FROM users WHERE email = :email'
@@ -90,6 +101,8 @@ function login_user(PDO $pdo, string $email, string $password): ?string
     $user = $stmt->fetch();
 
     if (!$user) {
+        record_attempt($pdo, false);
+        password_verify($password, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');   // same time as a real check
         log_action($pdo, null, 'LOGIN_FAIL', 'unknown email');
         return $generic;
     }
@@ -121,8 +134,26 @@ function login_user(PDO $pdo, string $email, string $password): ?string
     return null;
 }
 
+/** Week 6: one row per sign-in attempt, kept for the IP rate limit. */
+function record_attempt(PDO $pdo, bool $ok): void
+{
+    $pdo->prepare('INSERT INTO login_attempts (ip_address, succeeded) VALUES (:ip, :ok)')
+        ->execute([':ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown', ':ok' => $ok ? 1 : 0]);
+}
+
+function ip_is_throttled(PDO $pdo): bool
+{
+    $stmt = $pdo->prepare(
+        'SELECT COUNT(*) FROM login_attempts
+         WHERE ip_address = :ip AND succeeded = 0 AND attempted_at > NOW() - INTERVAL ' . IP_WINDOW_MINUTES . ' MINUTE'
+    );
+    $stmt->execute([':ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown']);
+    return (int) $stmt->fetchColumn() >= IP_MAX_FAILS;
+}
+
 function record_failed_login(PDO $pdo, array $user): void
 {
+    record_attempt($pdo, false);
     $fails  = $user['failed_logins'] + 1;
     $locked = $fails >= MAX_FAILED_LOGINS ? date('Y-m-d H:i:s', time() + LOCKOUT_MINUTES * 60) : null;
     $pdo->prepare('UPDATE users SET failed_logins = :f, locked_until = :l WHERE user_id = :id')
@@ -140,6 +171,7 @@ function complete_login(PDO $pdo, int $userId): void
     $pdo->prepare('UPDATE users SET failed_logins = 0, locked_until = NULL, last_login_at = NOW() WHERE user_id = :id')
         ->execute([':id' => $userId]);
 
+    record_attempt($pdo, true);
     unset($_SESSION['mfa_user'], $_SESSION['mfa_started'], $_SESSION['mfa_tries']);
     session_regenerate_id(true);   // stops session fixation
     $_SESSION['user_id'] = (int) $user['user_id'];
@@ -239,17 +271,56 @@ function current_role(): int
 
 /**
  * Put at the top of any protected page, e.g. require_role(ROLE_STAFF) on "post an alert".
- * Higher roles include the rights of lower ones (admin > staff > student > guest).
+ * Higher roles include the rights of lower ones (super admin > web admin > staff, IT, moderator > student > guest).
+ * Week 6: compares ranks (permissions.php), because the new role ids are not in rank order.
+ * New pages use require_permission() instead.
  */
 function require_role(int $minimum): void
 {
-    if (current_role() < $minimum) {
+    if (role_rank(current_role()) < role_rank($minimum)) {
         if (isset($_SESSION['user_id'])) {
             log_action(get_db(), $_SESSION['user_id'], 'ACCESS_DENIED', $_SERVER['REQUEST_URI'] ?? '');
             http_response_code(403);
             exit('You do not have permission to view this page.');
         }
         header('Location: ' . app_url('auth/login.php'));
+        exit;
+    }
+}
+
+/**
+ * Week 6: changes a user's role (super admin only, see admin/roles.php). Logged as ROLE_CHANGED.
+ * The changed user's next request picks up the new role (see refresh_role() in session.php).
+ */
+function change_role(PDO $pdo, int $actorId, int $userId, int $newRole): ?string
+{
+    if (!array_key_exists($newRole, ROLE_LABELS) || $newRole === ROLE_GUEST) {
+        return 'Choose a valid role.';
+    }
+    if ($userId === $actorId) {
+        return 'You cannot change your own role.';
+    }
+    $old = $pdo->prepare('SELECT role_id FROM users WHERE user_id = :id');
+    $old->execute([':id' => $userId]);
+    $oldRole = $old->fetchColumn();
+    if ($oldRole === false) {
+        return 'That account does not exist.';
+    }
+    $pdo->prepare('UPDATE users SET role_id = :r WHERE user_id = :id')->execute([':r' => $newRole, ':id' => $userId]);
+    log_action($pdo, $actorId, 'ROLE_CHANGED', "user $userId: " . ROLE_LABELS[(int) $oldRole] . ' -> ' . ROLE_LABELS[$newRole]);
+    return null;
+}
+
+/**
+ * Week 6 (Dr Howard: required for administrators, offered to students): admin, moderator, IT and
+ * super admin pages send the user to set up two-step sign-in first if it is not on yet.
+ */
+function require_admin_mfa(): void
+{
+    $stmt = get_db()->prepare('SELECT mfa_enabled FROM users WHERE user_id = :id');
+    $stmt->execute([':id' => $_SESSION['user_id'] ?? 0]);
+    if ((int) $stmt->fetchColumn() !== 1) {
+        header('Location: ' . app_url('auth/mfa-setup.php?required=1'));
         exit;
     }
 }

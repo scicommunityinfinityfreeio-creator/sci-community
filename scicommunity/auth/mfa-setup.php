@@ -1,7 +1,8 @@
 <?php
 /**
  * Turn two-step sign-in on or off (Amit, Week 5).
- * Any signed-in user can use it; it is expected for staff and admin accounts.
+ * Any signed-in user can use it. Week 6: required for web admin, moderator, IT and super admin
+ * (admin pages send them here until it is on, see require_admin_mfa() in auth.php).
  * The QR code is drawn in the browser (qrcode.js), so the secret is never sent to another site.
  */
 require_once __DIR__ . '/includes/auth.php';
@@ -64,6 +65,9 @@ $secret = $_SESSION['mfa_new_secret'] ?? null;
     <div class="card-body p-4">
       <h1 class="h4 fw-bold mb-1">Two-step sign-in</h1>
       <p class="text-secondary small mb-4">Signed in as <?= htmlspecialchars($me['email']) ?></p>
+      <?php if (isset($_GET['required']) && (int) $me['mfa_enabled'] === 0): ?>
+        <div class="alert alert-warning" role="alert">Your role can change other people's data, so two-step sign-in must be on before you open admin pages.</div>
+      <?php endif; ?>
       <?php if ($error): ?><div class="alert alert-danger" role="alert"><?= htmlspecialchars($error) ?></div><?php endif; ?>
 
       <?php if ($codes): ?>
@@ -102,7 +106,7 @@ $secret = $_SESSION['mfa_new_secret'] ?? null;
           <button class="btn btn-sc btn-lg w-100" type="submit">Turn on two-step sign-in</button>
         </form>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-        <script>
+        <script<?= csp_nonce_attr() ?>>
           new QRCode(document.getElementById('qr'), {
             text: <?= json_encode(totp_uri($me['email'], $secret)) ?>, width: 180, height: 180
           });

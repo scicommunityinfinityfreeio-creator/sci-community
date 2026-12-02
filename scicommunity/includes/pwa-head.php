@@ -18,7 +18,7 @@ $pwaBase   = htmlspecialchars(rtrim($pwaBase, '/'));
   <meta name="apple-mobile-web-app-title" content="SCI Community">
   <link rel="apple-touch-icon" href="<?= $pwaBase ?>/icons/icon-192.png">
   <link rel="icon" type="image/png" sizes="192x192" href="<?= $pwaBase ?>/icons/icon-192.png">
-  <script>
+  <script<?= function_exists('csp_nonce_attr') ? csp_nonce_attr() : '' ?>>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('<?= $pwaBase ?>/sw.js', { scope: '<?= $pwaBase ?>/' });

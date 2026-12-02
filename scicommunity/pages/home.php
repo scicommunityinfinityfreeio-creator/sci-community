@@ -9,7 +9,6 @@ if (empty($_SESSION['user_id'])) {
     exit;
 }
 $first   = explode(' ', $_SESSION['name'] ?? 'there')[0];
-$isAdmin = ($_SESSION['role_id'] ?? 1) >= 4;
 ?>
 <!doctype html>
 <html lang="en">
@@ -48,8 +47,14 @@ $isAdmin = ($_SESSION['role_id'] ?? 1) >= 4;
   <h2 id="account" class="h6 fw-bold mt-4 mb-2">My account</h2>
   <div class="list-group sc-list">
     <a class="list-group-item list-group-item-action" href="../auth/mfa-setup.php">Two-step sign-in</a>
-    <?php if ($isAdmin): ?>
-      <a class="list-group-item list-group-item-action" href="../admin/audit-log.php">Audit log <span class="badge text-bg-secondary ms-1">Admin</span></a>
+    <?php if (can('reports.handle')): ?>
+      <a class="list-group-item list-group-item-action" href="../admin/moderation.php">Moderation queue <span class="badge text-bg-secondary ms-1">Moderator</span></a>
+    <?php endif; ?>
+    <?php if (can('roles.change')): ?>
+      <a class="list-group-item list-group-item-action" href="../admin/roles.php">User roles <span class="badge text-bg-secondary ms-1">Super admin</span></a>
+    <?php endif; ?>
+    <?php if (can('audit.view')): ?>
+      <a class="list-group-item list-group-item-action" href="../admin/audit-log.php">Audit log <span class="badge text-bg-secondary ms-1">Super admin</span></a>
     <?php endif; ?>
     <a class="list-group-item list-group-item-action text-danger" href="../auth/logout.php">Sign out</a>
   </div>

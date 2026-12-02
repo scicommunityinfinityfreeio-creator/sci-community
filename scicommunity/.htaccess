@@ -1,7 +1,21 @@
-# Block files that should never be opened in a browser (same on XAMPP and online)
-<FilesMatch "\.(md|sql)$">
+# Block files that should never be opened in a browser (same on every XAMPP laptop)
+<FilesMatch "\.(md|sql|ini|log)$">
     Require all denied
 </FilesMatch>
 <Files "config.php">
     Require all denied
 </Files>
+
+# Week 6 (Amit, Dr Howard's list): never show a folder's file list, and open index.php by default
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Week 6: headers for the static files too (PHP pages send their own in auth/includes/security.php)
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|css|js|png|webmanifest|txt)$">
+        Header set X-Content-Type-Options "nosniff"
+        Header set X-Frame-Options "DENY"
+        Header set Referrer-Policy "same-origin"
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
+</IfModule>
