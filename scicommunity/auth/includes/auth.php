@@ -61,8 +61,9 @@ function register_user(PDO $pdo, string $name, string $email, string $password):
         return 'An account with this email already exists.';
     }
 
-    // Week 6: on a brand-new install the first account becomes the super admin; everyone after is a student.
-    $first = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn() === 0;
+    // Week 6: on a brand-new install the first person to register becomes the super admin (sample accounts
+    // from sql/03 cannot sign in, so they do not count); everyone after is a student.
+    $first = (int) $pdo->query('SELECT COUNT(*) FROM users WHERE role_id = 7')->fetchColumn() === 0;
 
     $insert = $pdo->prepare(
         'INSERT INTO users (full_name, email, password_hash, role_id) VALUES (:name, :email, :hash, :role)'

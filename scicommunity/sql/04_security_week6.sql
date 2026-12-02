@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS user_blocks (
 ) ENGINE=InnoDB;
 
 -- 6. One super admin. On an existing install, the earliest admin (or else the earliest account)
---    becomes super admin if there is none yet. On a new install the first account to register does.
+--    becomes super admin if there is none yet (sample accounts never). On a new install the first person to register does.
 SET @has_super = (SELECT COUNT(*) FROM users WHERE role_id = 7);
-SET @first_id  = (SELECT user_id FROM users ORDER BY (role_id = 4) DESC, user_id LIMIT 1);
+SET @first_id  = (SELECT user_id FROM users WHERE email NOT LIKE 'sample.%' ORDER BY (role_id = 4) DESC, user_id LIMIT 1);
 UPDATE users SET role_id = 7 WHERE @has_super = 0 AND user_id = @first_id;
