@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moderator dashboard – SCI Community</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/shell.css">
+</head>
+<body>
+<!-- Komal, Week 6: desktop layout for moderators and admins. Dr Howard: admin work happens on a computer,
+     not a phone. Left menu, report queue in the middle, the selected report on the right. -->
+<header class="topbar">
+  <a class="logo" href="home.php">SCI <span>Community</span> · Moderation</a>
+  <a class="avatar" href="profile.html" aria-label="My profile">MD</a>
+</header>
+<div class="sc-preview">Design preview: nothing on this page is saved yet.</div>
+<div class="desk">
+  <aside><nav aria-label="Admin">
+    <a class="on" href="#">Report queue</a><a href="#">Hidden content</a><a href="#">Campus alerts</a><a href="#">Activity</a>
+  </nav></aside>
+
+  <section>
+    <div class="kpis">
+      <div><b>4</b><small class="sub">open reports</small></div>
+      <div><b>11</b><small class="sub">handled this week</small></div>
+      <div><b>3 h</b><small class="sub">average time to review</small></div>
+    </div>
+    <div class="qrow sel"><div><b>Post #128</b> · <span class="pill">Spam or scam</span><br><small class="sub">"Selling assignment answers…" · reported by 3 students · 12 min ago</small></div><span>›</span></div>
+    <div class="qrow"><div><b>Comment #904</b> · <span class="pill">Harassment</span><br><small class="sub">on "Lunch at George St?" · 1 h ago</small></div><span>›</span></div>
+    <div class="qrow"><div><b>Event #17</b> · <span class="pill">False information</span><br><small class="sub">"Free laptops for all students" · 3 h ago</small></div><span>›</span></div>
+    <div class="qrow"><div><b>User #52</b> · <span class="pill">Shares private details</span><br><small class="sub">posted a phone number · yesterday</small></div><span>›</span></div>
+  </section>
+
+  <aside class="panel">
+    <h2>Post #128</h2>
+    <p class="sub">Jordan T. · George Street · 12 min ago</p>
+    <div class="post"><p>Selling assignment answers, message me for prices 💰💰</p></div>
+    <p class="note">3 reports: spam (2), other (1). No earlier warnings.</p>
+    <label class="sub" for="mnote">Note for the record</label>
+    <textarea id="mnote" class="composer" rows="2">Academic integrity: removed.</textarea>
+    <div class="reacts"><button class="btn" type="button">Dismiss</button><button class="btn solid" type="button">Hide post</button><button class="btn" type="button">Warn user</button></div>
+    <p class="note">Your name and decision are saved with the report and in the audit log.</p>
+  </aside>
+</div>
+</body>
+</html>
