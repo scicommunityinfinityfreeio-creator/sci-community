@@ -27,7 +27,7 @@ try {
 <body class="bg-light">
 <main class="container py-5" style="max-width: 720px">
   <h1 class="h3 mb-1"><?= htmlspecialchars(APP_NAME) ?></h1>
-  <p class="text-muted">ICT907 Capstone · team build status page (Week 5) · <a href="pages/welcome.php">Open the app</a></p>
+  <p class="text-muted">ICT907 Capstone · team build status page (Week 6) · <a href="pages/welcome.php">Open the app</a></p>
 
   <ul class="list-group mb-4">
     <li class="list-group-item d-flex justify-content-between">
@@ -36,6 +36,9 @@ try {
     <li class="list-group-item d-flex justify-content-between">
       <span>Database</span>
       <strong class="<?= $dbStatus === 'connected' ? 'text-success' : 'text-danger' ?>"><?= htmlspecialchars($dbStatus) ?></strong>
+    </li>
+    <li class="list-group-item d-flex justify-content-between gap-3">
+      <span>HTTPS</span><strong class="text-end"><?= htmlspecialchars(https_check()) ?></strong>
     </li>
     <li class="list-group-item d-flex justify-content-between">
       <span>Tables found</span><strong><?= count($tables) ?></strong>
@@ -57,13 +60,19 @@ try {
     <a class="list-group-item list-group-item-action" href="auth/register.php">Create an account <span class="text-muted small">(auth – Amit, layout – Madan)</span></a>
     <a class="list-group-item list-group-item-action" href="auth/login.php">Sign in <span class="text-muted small">(auth – Amit, layout – Madan)</span></a>
     <a class="list-group-item list-group-item-action" href="auth/mfa-setup.php">Two-step sign-in setup <span class="text-muted small">(auth – Amit, signed-in users)</span></a>
-    <a class="list-group-item list-group-item-action" href="admin/audit-log.php">Audit log <span class="text-muted small">(admin – Amit, admin only)</span></a>
+    <a class="list-group-item list-group-item-action" href="pages/feed.php">Feed: post, comment, react, report, block <span class="text-muted small">(pages – Madan, Week 6, needs Prakash's tables)</span></a>
+    <a class="list-group-item list-group-item-action" href="admin/moderation.php">Moderation queue <span class="text-muted small">(admin – Amit, Week 6, moderators)</span></a>
+    <a class="list-group-item list-group-item-action" href="admin/roles.php">User roles <span class="text-muted small">(admin – Amit, Week 6, super admin)</span></a>
+    <a class="list-group-item list-group-item-action" href="admin/audit-log.php">Audit log <span class="text-muted small">(admin – Amit, super admin only)</span></a>
+    <a class="list-group-item list-group-item-action" href="pages/report-flow.html">Report and block design <span class="text-muted small">(pages – Komal, Week 6)</span></a>
+    <a class="list-group-item list-group-item-action" href="pages/privacy-settings.html">Privacy settings design <span class="text-muted small">(pages – Komal, Week 6)</span></a>
+    <a class="list-group-item list-group-item-action" href="pages/moderator-desktop.html">Moderator desktop design <span class="text-muted small">(pages – Komal, Week 6)</span></a>
     <a class="list-group-item list-group-item-action" href="pages/feed.html">Feed design <span class="text-muted small">(pages – Komal)</span></a>
     <a class="list-group-item list-group-item-action" href="pages/events-design.html">Events design <span class="text-muted small">(pages – Komal)</span></a>
     <a class="list-group-item list-group-item-action" href="pages/profile.html">Profile design <span class="text-muted small">(pages – Komal)</span></a>
     <a class="list-group-item list-group-item-action" href="pages/circles.html">Circles design <span class="text-muted small">(pages – Komal)</span></a>
   </div>
-  <p class="small text-muted mb-0">Next: Prakash's tables for posts, comments, reactions, follows, circles, events and alerts (sql), then the feed page · Product: SCI Community</p>
+  <p class="small text-muted mb-0">Next: Prakash's tables for posts, comments, reactions, follows, circles, events and alerts (sql/03_...) · Product: SCI Community</p>
 </main>
 </body>
 </html>

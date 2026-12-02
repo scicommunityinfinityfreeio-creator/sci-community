@@ -1,7 +1,7 @@
-# SCI Community – main app (end of Week 5)
+# SCI Community – main app (end of Week 6)
 
 **Project:** Design and Evaluation of SCI Community: A Student Engagement Platform for Southern Cross Institute
-The app runs locally with XAMPP only (Dr Howard, Week 5: no outside hosting).
+The app runs locally with XAMPP (localhost, with HTTPS available). Code is kept in this private GitHub repository.
 
 | File / folder | What it is |
 |---|---|
@@ -26,7 +26,13 @@ The app runs locally with XAMPP only (Dr Howard, Week 5: no outside hosting).
 - **Feed, events and profile designs** (Komal): `pages/feed.html`, `pages/events-design.html`, `pages/profile.html`, updated `pages/circles.html`.
 - **Clean-up (end of Week 5):** `http://localhost/scicommunity/` opens the app (welcome page for visitors, homepage after sign-in); one shared top bar and menu on every page (`includes/shell.php`, `pages/css/shell.css`): Home, Feed, Events, Circles, Profile, at the bottom on phones and under the top bar on laptops. Two-step sign-in, the audit log (admins) and sign out are under My account on the homepage. Feed, Circles and Profile are marked as design previews.
 
-**Still to come (Week 6):** Prakash's tables for posts, comments, reactions, follows, circles, events, RSVPs and alerts (`sql/03_...`). Until they exist, the Events page shows a message instead of events; then the feed page is built from Komal's design.
+**Week 6** (Dr Howard: continuous stand-ups, security for a PHP community site, one diagram with every feature)
+- **Security** (Amit), see `scicommunity/docs/threat-list.md` and `permission-matrix.md`: six roles with a permission matrix checked on every request (no guest access); security headers (Content-Security-Policy with nonce, nosniff, no framing, noindex); strict sessions with 30 / 15 minute idle sign-out; pause after 10 failed sign-ins from one IP; two-step sign-in required for admin roles; CSRF helpers; report and block (`pages/actions/`); moderation queue (`admin/moderation.php`); user roles page (`admin/roles.php`); audit log for the super admin only; safe image uploads (`includes/upload.php`); no folder listings (`.htaccess`), `robots.txt`.
+- **Feed** (Madan): `pages/feed.php` with posts, comments, reactions, delete own post, report and block; two columns on desktops. The menu now opens it.
+- **Designs and research** (Komal): `pages/report-flow.html`, `pages/privacy-settings.html`, `pages/moderator-desktop.html`.
+- **DevOps and AI** (Harjinder): HTTPS switch (`includes/https.php`, `FORCE_HTTPS` in config.php, shown on the status page); "Recommended for you" scoring (`includes/recommend.php`); `docs/system-architecture.png` with every feature; `docs/risk-register.md`; `docs/ai-recommender-plan.md`.
+
+**Still to come:** Prakash's tables for posts, comments, reactions, follows, circles, events, RSVPs and alerts (`sql/03_community_tables.sql`). Until they exist the Events and Feed pages show a message instead of content.
 
 ## SQL scripts (run in number order)
 
@@ -35,12 +41,15 @@ The app runs locally with XAMPP only (Dr Howard, Week 5: no outside hosting).
 | `sql/00_create_database.sql` | the `scicommunity` database |
 | `sql/01_security_tables.sql` | roles, users, audit_log (Amit, Week 4) |
 | `sql/02_mfa_tables.sql` | two-step sign-in columns and recovery codes (Amit, Week 5) |
+| `sql/03_community_tables.sql` | posts, comments, reactions, follows, circles, events, RSVPs, alerts (Prakash, coming) |
+| `sql/04_security_week6.sql` | moderator, IT and super admin roles, privacy columns, login_attempts, reports, user_blocks (Amit, Week 6) |
 
 ## Run it on XAMPP
 
 1. Start **Apache** and **MySQL** in the XAMPP Control Panel.
 2. Double-click `setup-on-xampp.bat` (or copy `scicommunity` to `C:/xampp/htdocs/`, copy `config.sample.php` to `config.php`, and run the SQL scripts in phpMyAdmin in number order).
 3. Open `http://localhost/scicommunity/` to use the app. The team status page (`http://localhost/scicommunity/status.php`) should say **Database: connected** and list the tables.
-4. Register with an `@mysci.edu.au` email and sign in. To test admin pages, run in phpMyAdmin: `UPDATE users SET role_id = 4 WHERE email = 'your.name@mysci.edu.au';` then sign out and in again.
+4. Register with an `@mysci.edu.au` email and sign in. On a new install the first account becomes the **super admin** (it can give other accounts roles at `admin/roles.php`); everyone after that is a student. Admin pages ask for two-step sign-in first.
+5. Optional HTTPS: set `const FORCE_HTTPS = true;` in `config.php` and open `https://localhost/scicommunity/` (the browser warns once because XAMPP's certificate is self-signed).
 
 `.htaccess` files stop anyone opening `config.php`, the SQL scripts, the notes or `auth/includes` in a browser.
