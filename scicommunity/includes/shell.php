@@ -23,7 +23,7 @@ function shell_menu(): array
 {
     return [
         'home'    => ['Home', '🏠', 'pages/home.php'],
-        'feed'    => ['Feed', '💬', 'pages/feed.html'],
+        'feed'    => ['Feed', '💬', 'pages/feed.php'],   // Week 6: real feed (Madan)
         'events'  => ['Events', '📅', 'pages/events.php'],
         'circles' => ['Circles', '👥', 'pages/circles.html'],
         'profile' => ['Profile', '👤', 'pages/profile.html'],

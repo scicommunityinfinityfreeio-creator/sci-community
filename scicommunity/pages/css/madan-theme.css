@@ -100,3 +100,24 @@ img, video { max-width: 100%; height: auto; }
 .sc-points small { color: #5b6678; }
 .sc-alert-line { background: #fff4e5; color: #8a4b00; border-left: 4px solid #f59e0b; border-radius: 10px;
                  padding: 10px 12px; font-size: .92rem; }
+
+/* ---------- Week 6: feed page and desktop layout (Madan) ----------
+   Dr Howard, Week 6: students use phones, but admins and many students also use desktops,
+   so the same page must work well on both. Phones: one column. Desktops: feed + side panel. */
+.sc-feed-wrap { max-width: 720px; }
+.sc-feed-side { margin-top: 1rem; }
+.sc-post { border: 1px solid #e3e8ef; border-radius: 16px; }
+.sc-ava { width: 40px; height: 40px; border-radius: 50%; background: var(--sc-indigo); color: #fff;
+          display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .9rem; flex: 0 0 40px; }
+.sc-body { white-space: normal; overflow-wrap: anywhere; }
+.sc-react form { margin: 0; }
+.sc-comment { background: #f5f6fb; border-radius: 12px; padding: 6px 10px; margin-bottom: 6px; font-size: .92rem; overflow-wrap: anywhere; }
+.sc-more { position: relative; }
+.sc-more summary { list-style: none; }
+.sc-more summary::-webkit-details-marker { display: none; }
+.sc-more-menu { position: absolute; right: 0; top: 110%; z-index: 20; width: 210px; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+
+@media (min-width: 992px) {
+  .sc-feed-wrap { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
+  .sc-feed-side { margin-top: 3rem; position: sticky; top: 120px; }
+}
