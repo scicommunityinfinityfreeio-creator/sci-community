@@ -34,11 +34,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($do === 'post' && can('post.create')) {
         if ($body === '' || mb_strlen($body) > POST_MAX) {
             $_SESSION['flash'] = 'Posts must be between 1 and ' . POST_MAX . ' characters.';
+        } elseif (over_hourly_limit($pdo, 'posts', $me)) {
+            $_SESSION['flash'] = 'You have posted a lot in the last hour. Please try again later.';
         } else {
             $pdo->prepare('INSERT INTO posts (user_id, body) VALUES (:u, :b)')->execute([':u' => $me, ':b' => $body]);
         }
     } elseif ($do === 'comment' && can('comment.create') && $postId) {
-        if ($body !== '' && mb_strlen($body) <= COMMENT_MAX) {
+        if (over_hourly_limit($pdo, 'comments', $me)) {
+            $_SESSION['flash'] = 'You have commented a lot in the last hour. Please try again later.';
+        } elseif ($body !== '' && mb_strlen($body) <= COMMENT_MAX) {
             $pdo->prepare('INSERT INTO comments (post_id, user_id, body) VALUES (:p, :u, :b)')
                 ->execute([':p' => $postId, ':u' => $me, ':b' => $body]);
         }

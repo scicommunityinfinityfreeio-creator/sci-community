@@ -42,7 +42,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     if (in_array($do, ['follow', 'unfollow'], true) && $target && $target !== $me && can('user.follow')) {
-        if ($do === 'follow') {
+        if ($do === 'follow' && over_hourly_limit($pdo, 'follows', $me)) {
+            $_SESSION['flash'] = 'You have followed a lot of people in the last hour. Please try again later.';
+        } elseif ($do === 'follow') {
             $pdo->prepare('INSERT IGNORE INTO follows (follower_id, followed_id) SELECT :me, user_id FROM users WHERE user_id = :t')
                 ->execute([':me' => $me, ':t' => $target]);
         } else {

@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $body = trim((string) ($_POST['body'] ?? ''));
         $member = $pdo->prepare('SELECT 1 FROM circle_members WHERE circle_id = :c AND user_id = :me');
         $member->execute([':c' => $id, ':me' => $me]);
-        if ($member->fetchColumn() && $body !== '' && mb_strlen($body) <= 1000) {
+        if ($member->fetchColumn() && $body !== '' && mb_strlen($body) <= 1000 && !over_hourly_limit($pdo, 'posts', $me)) {
             $pdo->prepare('INSERT INTO posts (user_id, circle_id, body) VALUES (:me, :c, :b)')->execute([':me' => $me, ':c' => $id, ':b' => $body]);
         }
         $back = 'circles.php?id=' . $id;

@@ -326,6 +326,27 @@ function require_admin_mfa(): void
     }
 }
 
+/**
+ * Week 7 (FR-15): stops spam by limiting how many rows one user can add to a table in an hour.
+ * $table and $column come from the fixed list below, never from the request.
+ */
+function over_hourly_limit(PDO $pdo, string $what, int $userId): bool
+{
+    $limits = [
+        'posts'    => ['posts', 'user_id', 20],
+        'comments' => ['comments', 'user_id', 20],
+        'follows'  => ['follows', 'follower_id', 50],
+    ];
+    [$table, $col, $max] = $limits[$what];
+    $st = $pdo->prepare("SELECT COUNT(*) FROM $table WHERE $col = :u AND created_at > NOW() - INTERVAL 1 HOUR");
+    $st->execute([':u' => $userId]);
+    if ((int) $st->fetchColumn() < $max) {
+        return false;
+    }
+    log_action($pdo, $userId, 'RATE_LIMITED', $what);
+    return true;
+}
+
 function logout_user(PDO $pdo): void
 {
     if (isset($_SESSION['user_id'])) {
