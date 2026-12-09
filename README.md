@@ -1,4 +1,4 @@
-# SCI Community – main app (end of Week 6)
+# SCI Community – main app (Week 7)
 
 **Project:** Design and Evaluation of SCI Community: A Student Engagement Platform for Southern Cross Institute
 The app runs locally with XAMPP and online at **https://sciconnect.free.nf** (InfinityFree, same code). Code is kept in this private GitHub repository.
@@ -33,6 +33,13 @@ The app runs locally with XAMPP and online at **https://sciconnect.free.nf** (In
 - **DevOps and AI** (Harjinder): HTTPS switch (`includes/https.php`, `FORCE_HTTPS` in config.php, shown on the status page); "Recommended for you" scoring (`includes/recommend.php`); `docs/system-architecture.png` with every feature; `docs/risk-register.md`; `docs/ai-recommender-plan.md`.
 
 - **Database and BI** (Prakash): `sql/03_community_tables.sql` (circles, posts, comments, reactions, follows, events, RSVPs, alerts, interests, with sample data), `sql/05_bi_views.sql` (evaluation metrics), `docs/er-diagram.png`, `docs/bi-metrics.md`. The feed and events now show real data.
+
+**Week 7** (the app is now complete for the MVP: every menu page is real)
+- **Circles** (`pages/circles.php`): browse and search by category, join and leave, start a circle (you become its organiser), "Recommended for you" from the recommender, and each circle's page with members, posts and upcoming events.
+- **Profile** (`pages/profile.php`): campus and interests, privacy settings (all members, my circles, only me; show my events), followers and following, my circles and events. Other people's profiles are shown only as far as their privacy setting allows, checked on the server; unknown or hidden profiles give the same 404. Follow, block and report. "People you may know" matches students by campus and shared interests (study buddy matching).
+- **Campus alerts** (`pages/alerts.php`): staff post an alert for one campus or both, for a set number of hours, and can end it early; the home page shows the alerts for your campus.
+- **New event** (`pages/event-new.php`): staff create events, optionally for a circle.
+- **Home** now shows real alerts, the next events and recommended circles; the menu opens the real Circles and Profile pages.
 
 ## SQL scripts (run in number order)
 

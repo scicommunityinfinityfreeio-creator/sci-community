@@ -25,8 +25,8 @@ function shell_menu(): array
         'home'    => ['Home', '🏠', 'pages/home.php'],
         'feed'    => ['Feed', '💬', 'pages/feed.php'],   // Week 6: real feed (Madan)
         'events'  => ['Events', '📅', 'pages/events.php'],
-        'circles' => ['Circles', '👥', 'pages/circles.html'],
-        'profile' => ['Profile', '👤', 'pages/profile.html'],
+        'circles' => ['Circles', '👥', 'pages/circles.php'],   // Week 7: real page
+        'profile' => ['Profile', '👤', 'pages/profile.php'],   // Week 7: real page
     ];
 }
 
@@ -42,7 +42,7 @@ function shell_top(string $active = '', bool $menu = true): void
         foreach (array_slice(preg_split('/\s+/', trim($name)), 0, 2) as $part) {
             $initials .= mb_strtoupper(mb_substr($part, 0, 1));
         }
-        echo '<a class="sc-avatar" href="' . $b . '/pages/home.php#account" title="My account">' . htmlspecialchars($initials) . '</a>';
+        echo '<a class="sc-avatar" href="' . $b . '/pages/profile.php" title="My profile">' . htmlspecialchars($initials) . '</a>';
     } elseif ($menu) {
         echo '<a class="sc-signin" href="' . $b . '/auth/login.php">Sign in</a>';
     }

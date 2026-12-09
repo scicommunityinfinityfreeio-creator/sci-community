@@ -121,3 +121,8 @@ img, video { max-width: 100%; height: auto; }
   .sc-feed-wrap { max-width: 1080px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
   .sc-feed-side { margin-top: 3rem; position: sticky; top: 120px; }
 }
+
+/* ---------- Week 7: profile and circles ---------- */
+.sc-ava-lg { width: 72px; height: 72px; flex-basis: 72px; font-size: 1.5rem; }
+.sc-chips.flex-wrap { flex-wrap: wrap; overflow: visible; }
+.sc-alert-line + .sc-alert-line { margin-top: 6px; }

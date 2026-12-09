@@ -85,7 +85,10 @@ function chip_link(string $cat, string $q, string $from): string
 <?php require_once __DIR__ . '/../includes/shell.php'; shell_top('events'); ?>
 
 <main class="container py-3">
-  <h1 class="h4 fw-bold mb-3">Events</h1>
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 fw-bold mb-0">Events</h1>
+    <?php if ($userId && can('event.create')): ?><a class="btn btn-sm btn-sc" href="event-new.php">New event</a><?php endif; ?>
+  </div>
 
   <form class="sc-filter row g-2 align-items-end" method="get" role="search">
     <div class="col-12 col-md-6">
