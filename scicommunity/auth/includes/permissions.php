@@ -36,6 +36,7 @@ const PERMISSIONS = [
     'user.block'         => [2, 3, 4, 5, 6, 7],
     'content.report'     => [2, 3, 4, 5, 6, 7],
     'circle.join'        => [2, 3, 4, 5, 7],
+    'circle.create'      => [2, 3, 4, 5, 7],   // Week 7: the creator becomes the organiser
     'event.view'         => [2, 3, 4, 5, 6, 7],
     'event.respond'      => [2, 3, 4, 5, 7],
     'event.create'       => [3, 4, 7],
